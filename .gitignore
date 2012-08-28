@@ -1,2 +1,16 @@
-a.out
+
+# Vi temporary files
 *.swp
+# Compiled Object files
+*.slo
+*.lo
+*.o
+a.out
+
+# Compiled Dynamic libraries
+*.so
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
