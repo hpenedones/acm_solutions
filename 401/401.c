@@ -5,7 +5,7 @@
 char mirror[256];
 
 
-int is_palyndrome(char * s, int len) {
+int is_palindrome(char * s, int len) {
 	
 	int i,j;
 	for(i=0, j=len-1; i<=j;i++, j--)
@@ -73,7 +73,7 @@ int main(void) {
 
 		int len = strlen(word);
 		
-	 	int pal = is_palyndrome(word, len);
+	 	int pal = is_palindrome(word, len);
 		int mir = is_mirrored(word, len);
 
 

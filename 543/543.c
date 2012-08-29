@@ -7,7 +7,7 @@ int main(void){
 
         int k,i;
 
-	for(k=2; k<=1000000; k+=2)
+	for(k=4; k<=1000000; k+=2)
 	    is_factored[k] = 1;
 
 	for(k=3; k<1000; k+=2)
