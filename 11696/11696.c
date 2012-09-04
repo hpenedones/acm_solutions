@@ -36,7 +36,7 @@ typedef struct _mountain_ptr{
 
 
 mountain_ptr x_inf[1000], x_sup[1000], y_inf[1000], y_sup[1000], dists[1000];
-int nleft2paint;
+int nleft2paint, good_mountains[1000];
 
 
 
@@ -172,67 +172,57 @@ int binsearch(mountain_ptr * v, int n, int val)
 
 
 
-set<int> mountains_x_sup_greater_than(double x, int nmountains) {
+void mountains_x_sup_greater_than(double x, int nmountains) {
 
-        set<int> s;
         int i = binsearch(x_sup, nmountains, x);
 
         for(; i < nmountains;i++){
-            s.insert(x_sup[i].index);
+            good_mountains[x_sup[i].index]++;
         }
-        return s;
 }
 
-set<int> mountains_x_inf_smaller_than(double x, int nmountains) {
+void mountains_x_inf_smaller_than(double x, int nmountains) {
 
-        set<int> s;
         int i = binsearch(x_inf, nmountains, x);
 
         for(; i >= 0;i--){
-            s.insert(x_inf[i].index);
+            good_mountains[x_inf[i].index]++;
         }
-        return s;
 }
 
 
-set<int> mountains_y_sup_greater_than(double x, int nmountains) {
+void  mountains_y_sup_greater_than(double x, int nmountains) {
 
-        set<int> s;
         int i = binsearch(y_sup, nmountains, x);
 
         for(; i < nmountains;i++){
-            s.insert(y_sup[i].index);
+            good_mountains[y_sup[i].index]++;
         }
-        return s;
 }
 
-set<int> mountains_y_inf_smaller_than(double x, int nmountains) {
+void mountains_y_inf_smaller_than(double x, int nmountains) {
 
-        set<int> s;
         int i = binsearch(y_inf, nmountains, x);
 
         for(; i >= 0;i--){
-            s.insert(y_inf[i].index);
+            good_mountains[y_inf[i].index]++;
         }
-        return s;
 }
 
 
 
-set<int> get_mountains_in_region(circle * mountains, int nmountains, double x_min, double x_max, double y_min, double y_max) {
+void get_mountains_in_region(circle * mountains, int nmountains, double x_min, double x_max, double y_min, double y_max) {
 
-   set<int> set_1= mountains_x_sup_greater_than(x_min, nmountains);  // With some elements
-   set<int> set_2 = mountains_y_sup_greater_than(y_min, nmountains);  // With some other elements
-   set<int> set_3 = mountains_x_inf_smaller_than(x_max, nmountains);  // With some elements
-   set<int> set_4 = mountains_y_inf_smaller_than(y_max, nmountains);  // With some other elements
-   set<int> int1, int2, the_intersection;  // Destination of intersect
-   set_intersection(set_1.begin(), set_1.end(), set_2.begin(), set_2.end(), std::inserter(int1, int1.end()));
-   set_intersection(set_3.begin(), set_3.end(), set_4.begin(), set_4.end(), std::inserter(int2, int2.end()));
-   set_intersection(int1.begin(), int1.end(), int2.begin(), int2.end(), std::inserter(the_intersection, the_intersection.end()));
+int i;
 
-   return the_intersection;
+	for (i=0; i<nmountains;i++)
+		good_mountains[i]=0;
+
+   mountains_x_sup_greater_than(x_min, nmountains);  // With some elements
+   mountains_y_sup_greater_than(y_min, nmountains);  // With some other elements
+   mountains_x_inf_smaller_than(x_max, nmountains);  // With some elements
+   mountains_y_inf_smaller_than(y_max, nmountains);  // With some other elements}
 }
-
 
 
 
@@ -245,8 +235,9 @@ int are_beacons_connected(line_segment l, circle * mountains, int nmountains) {
         double y_min = min(l.a.y, l.b.y);
         double y_max = max(l.a.y, l.b.y);
 
+        get_mountains_in_region(mountains, nmountains, x_min, x_max, y_min, y_max); 
 //        set<int> mountains_subset = get_mountains_in_region(mountains, nmountains, x_min, x_max, y_min, y_max); 
-        set<int>::iterator it;;
+//       set<int>::iterator it;;
        
 //	putchar('.');
 //	printf("subset = %d\n", mountains_subset.size()); 
@@ -255,7 +246,7 @@ int are_beacons_connected(line_segment l, circle * mountains, int nmountains) {
 //                if (intersects_circle(l, mountains[*it]))
  
         for( i=0; i < nmountains; i++)
-                if (intersects_circle(l, mountains[i]))
+                if (good_mountains[i] == 4 && intersects_circle(l, mountains[i]))
                        return 0;
 
         return 1;                    
@@ -335,12 +326,12 @@ int main(int argc, char * argv[]) {
 
 		
 		
-		/*
+		
                 qsort(x_inf, m, sizeof(mountain_ptr), cmp_mountain_ptr);
                 qsort(x_sup, m, sizeof(mountain_ptr), cmp_mountain_ptr);
                 qsort(y_inf, m, sizeof(mountain_ptr), cmp_mountain_ptr);
                 qsort(y_sup, m, sizeof(mountain_ptr), cmp_mountain_ptr);
-		*/
+		
 
                 ncolors = 0;  
                 nleft2paint = n;
@@ -354,11 +345,11 @@ int main(int argc, char * argv[]) {
 				if (nleft2paint) {
                         		paint_all_connected(beacons, n, mountains, m, colors, i, ncolors, 30);
 				}
-				
+				*/
 				if (nleft2paint) {
                         		paint_all_connected(beacons, n, mountains, m, colors, i, ncolors, n);
 				}
-				*/
+				
 				
                         }
                 }
