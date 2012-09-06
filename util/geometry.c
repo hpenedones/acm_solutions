@@ -29,8 +29,8 @@ point add(point a, point b) {
 
 point diff(point a, point b) {
         point d;
-        d.x = b.x - a.x;
-        d.y = b.y - a.y;
+        d.x = a.x - b.x;
+        d.y = a.y - b.y;
         return d;
 }
 
@@ -129,11 +129,11 @@ int intersects_circle(line_segment l, circle c) {
 int main(int argc, char * argv[]) {
 
 
-        circle c = { .center = {.x = 0, .y = 10 }, .radius = 1};
+        circle c = { .center = {.x = 0, .y = 2 }, .radius = 1};
 
         double y  = atof(argv[1]);
 
-        line_segment l = { .a = {.x = -1, .y = y }, .b ={.x = 1, .y = y} };
+        line_segment l = { .a = {.x = -2, .y = 0 }, .b ={.x = 1, .y = y} };
 
         printf("%d\n", intersects_circle(l, c));
 

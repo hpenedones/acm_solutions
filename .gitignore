@@ -1,6 +1,8 @@
-
+*.out
 # Vi temporary files
 *.swp
+*.swn
+*.swo
 # Compiled Object files
 *.slo
 *.lo
