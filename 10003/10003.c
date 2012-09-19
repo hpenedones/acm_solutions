@@ -1,11 +1,16 @@
+#pragma GCC optimize 3
 #include <stdio.h>
 
 int costs[51][51], sizes[51][51];
 
+/*
 int min(int a, int b) {
 
 	return (a<b)? a : b;
 }
+*/
+
+#define min(a,b) (((a)<(b))?(a):(b))
 
 int optimal_merge(int pieces[], int n) {
 
@@ -20,10 +25,18 @@ int optimal_merge(int pieces[], int n) {
 		for (j=0; j<n-i; j++) {
 			
 			sizes[i][j] = sizes[i-1][j] + pieces[i+j];
-			printf("%d ", sizes[i][j]);
-			costs[i][j] = min( costs[i-1][j] + sizes[i][j], costs[i-1][j+1] + sizes[i][j]);				
+			int k, mincost = 99999999;
+		
+			int cost = 0;
+			for(k=0;k<i; k++) {
+				cost = costs[k][j] + costs[i-k-1][j+k+1];
+				if (cost < mincost)
+					mincost = cost;
+			}
+
+                        costs[i][j] = mincost + sizes[i][j];
+
 		}
-		putchar('\n');
 	}
 
 	return costs[n-1][0];	
@@ -48,10 +61,6 @@ int main(void) {
 		}
 		pieces[n] = l - prev;
 
-		int j;
-		for(i=0; i<=n;i++)
-			for(j=0; j<=n; j++)
-				costs[i][j]=0;
 
 		int result = optimal_merge(pieces, n+1);
 
