@@ -1,11 +1,6 @@
-#include <iostream>
-#include <map>
-#include <string>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-using namespace std;
 
 
 typedef struct _trie{
@@ -22,16 +17,16 @@ trie * new_trie() {
 	return t;
 }
 
-int insert(trie * t, const char * s) {
+int insert(trie * t, const char * s, int n) {
 
-	if (*s == '\0') {
+	if (n == 0) {
 		return (++t->count);
 	}
 	int index = (int) (*s - 'a');
 	if (!t->next[index]) {
 		t->next[index] = new_trie();
 		}
-	return insert(t->next[index], ++s);
+	return insert(t->next[index], ++s, n-1);
 }
 
 void clean(trie * t) {
@@ -46,24 +41,25 @@ void clean(trie * t) {
 int main(void) {
 
 	int n;
-	string text;
-	while( cin >> n >> text) {
+        char text[10000];
+	while( scanf("%d %[a-z]\n", &n, text) == 2) {
 		trie * t =  new_trie();
-		int max =0;
-		string pass;			
-		for(int i=0; i+n<text.size();i++) {
+		int max =0, ind_max=0;
+		int size = strlen(text);			
+		for(int i=0; i+n<size;i++) {
 
-			string word = text.substr(i,n);
-			int counter = insert(t, word.c_str());
+			int counter = insert(t, &word[i], n);
 			
 			if (counter > max)
 			{
 				max = counter;
-				pass = text.substr(i,n);
+				ind_max = i;
 			}
 
 		}
-		cout << pass << endl;	
+
+                text[i+n+1] = 0;
+		puts(&text[i]);	
 
 		clean(t);
 

@@ -15,7 +15,7 @@ int read_int(int * n) {
 	} while ( c < '0' || c > '9');
 		
 
-	while (c >= '0' && c <= '9') {
+	while (c >= '0' /* && c <= '9'*/) {
 		*n = *n * 10 + (c-'0');
 		c = getchar();
 	}
@@ -25,16 +25,13 @@ int read_int(int * n) {
 }
 
 
-
 int main(void) {
 
      	int N, M;
-
 	while(read_int(&N) && read_int(&M)) {
 
-         	printf("%d\n", -1 + N*M);
+         	printf( "%d\n", -1 + N*M);
 	}
-
 
 	return 0;
 }
