@@ -5,9 +5,6 @@ import sys
 
 uhunt_api_url = "http://uhunt.felix-halim.net/api/"
 
-
-
-
 def print_ranking(rank_json, user_filter = lambda x: True):
     counter = 1
     for user in rank_json:
