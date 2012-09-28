@@ -58,7 +58,7 @@ long long noccurs_in_factorial(long long n, long long f) {
     long long acc=0;
     long long n_aux=n;
 
-    while (n_aux < f) {
+    while (n_aux <= f) {
          acc += f/n_aux;
          n_aux *= n;
     }
@@ -73,7 +73,7 @@ int main(void) {
     while(scanf("%lld %lld", &n, &k)==2) {
 
         if (k>0) {
-            long long divides = 1;
+            int divides = 1;
             if (k > n) {
                 long long nfactors = factorize(k,factorlist);
                 long long i;

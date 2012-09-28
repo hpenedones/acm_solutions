@@ -9,7 +9,7 @@ def print_ranking(rank_json, user_filter = lambda x: True):
     counter = 1
     for user in rank_json:
         if user_filter(user['name']):
-            print counter, user['rank'], user['ac'],  user['name']
+            print counter, user['rank'], user['ac'],  user['name'], user['activity']
             counter += 1
 
 
