@@ -26,7 +26,7 @@ int read_int(int * n) {
 		c = getchar();
 	}
 
-	if (acc > 0)
+	if (acc >= 0)
 	 {
 		*n = sign*acc;
 		return 1;
