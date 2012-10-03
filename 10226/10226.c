@@ -25,31 +25,56 @@ trie * new_trie() {
 
 int insert(trie * t, const char * s, int n) {
 
-	if (n == 0) {
-		return (++t->count);
-	}
-    int index = (int) (*s - ' ' );
-	if (!t->next[index]) {
-		t->next[index] = new_trie();
-        if (index < t->first)
-            t->first=index;
-        if (index > t->last)
-            t->last=index;
-		}
-	return insert(t->next[index], ++s, n-1);
+    while(n-- > 0) 
+    {
+        int index = (int) (*s - ' ' );
+        if (!t->next[index]) {
+            t->next[index] = new_trie();
+            if (index < t->first)
+                t->first=index;
+            if (index > t->last)
+                t->last=index;
+        }
+        t = t->next[index];
+        s++;
+    }
+    return (++t->count);
 }
+
+/* apparently using getchar is slower than reading each line with fgets */
+/*
+int insert_io(trie * t) {
+
+    char c = getchar();
+    if (c=='\n' || c==EOF) return 0;
+    while(c!= '\n') 
+    {
+        int index = (int) (c - ' ' );
+        if (!t->next[index]) {
+            t->next[index] = new_trie();
+            if (index < t->first)
+                t->first=index;
+            if (index > t->last)
+                t->last=index;
+        }
+        t = t->next[index];
+        c=getchar();
+    }
+    return (++t->count);
+}
+*/
 
 void clean(trie * t) {
 
-	if (!t) return;
-	int i;
-	for (i=t->first; i<=t->last; i++)
-		clean(t->next[i]);
-	free(t);	
+    if (!t) return;
+    int i;
+    for (i=t->first; i<=t->last; i++)
+        clean(t->next[i]);
+    free(t);	
 }
 
 void print_sorted(trie *t, char * prefix, int depth) {
- 
+
     if (t->count > 0) {
         prefix[depth] = '\0';
         printf("%s %.4lf\n", prefix, 100.0*t->count/ntrees);
@@ -73,12 +98,12 @@ int main(void) {
 	int n;
 	char line[40];
     scanf("%d\n",&n);
-
+    
     int i;
 	for (i = 0; i < n; i++) {
-        if (i>0)
+        if (i>0) {
             putchar('\n');
-	    
+        	}
         ntrees = 0;
         trie * t =  new_trie();
         while(fgets(line, 40, stdin) && line[0]!='\n')
@@ -86,6 +111,13 @@ int main(void) {
             insert(t, line, strlen(line)-1);
             ntrees++;
         }
+        
+        /*
+        while(insert_io(t)){
+            ntrees++;
+        }
+        */
+    
         print_sorted(t, line, 0);
 	/* 	clean(t); */  /* faster but dirty if we don't clean the previous tree */
 
