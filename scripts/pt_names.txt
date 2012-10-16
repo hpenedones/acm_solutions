@@ -2,7 +2,7 @@ Pedro Pereira
 Pedro Ribeiro
 Jose Santos
 Hugo Santos
-João Silva
+Joao Silva
 Nuno Cerqueira
 Bruno Soares
 Rui Ferreira
@@ -11,7 +11,7 @@ David Rodrigues
 Eduardo Figueiredo
 Afonso Cordeiro
 Jorge Pinto
-João Oliveirinha
+Joao Oliveirinha
 Telmo Machado
 André Coimbra
 Miguel Oliveira
@@ -22,7 +22,7 @@ Joaquim Silva
 Ricardo Santos
 Darth Mauld
 Hugo Penedones
-João Sarmento
+Joao Sarmento
 Daniel Duarte
 Ricardo Gonçalves
 David Pereira
@@ -35,9 +35,9 @@ Joao Salavisa
 Ricardo Martins
 bsm379
 bruno santos
-João Nuno Boavista Taborda
+Joao Nuno Boavista Taborda
 Stack Overflow
-Hélio Dolores
+Helio Dolores
 Jorge Tavares
 Patrick Machado
 Ruben Duarte Viegas
