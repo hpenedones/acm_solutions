@@ -57,7 +57,7 @@ int read_pos_int(int * n) {
 }
     
 
-void print_int(int n) {
+void print_post_int(int n) {
 
 	if (n == 0)
 		return;
@@ -69,23 +69,3 @@ void print_int(int n) {
 
 
 
-int main(void) {
-
-
-	int n, R=50000;
-	char * line = "The nicest part of route 1 is between stops 2 and 3\n";
-	int s = strlen(line);
-	char buffer[s * R];
-	for(n=0; n<R; n++)
-	 	printf("The nicest part of route %d is between stops %d and %d\n", 1 , 2, 3);
-
-/*
-	for(n=0; n<R; n++)
-	 	puts("The nicest part of route 1 is between stops 2 and 3");
-
-	for(n=0; n<R; n++)
-	 	memcpy(buffer + s*n, line, s);
-
-	puts(buffer);
-*/	
-}
