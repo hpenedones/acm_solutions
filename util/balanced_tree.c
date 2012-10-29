@@ -56,25 +56,24 @@ binary_tree * balance(binary_tree *a) {
        
 }
 
-void insert(binary_tree * b, int val) {
+binary_tree * insert(binary_tree * b, int val) {
  
     if (val <= b->val) {
         if (b->left) {
-            insert(b->left, val);
-            b->left = balance(b->left);
+            b->left  = insert(b->left, val);
         }
         else 
             b->left = new_binary_tree(val); 
         b->lcounter++;
     } else {
         if (b->right) { 
-            insert(b->right, val);
-            b->right = balance(b->right);
+            b->right = insert(b->right, val);
         }
         else 
             b->right = new_binary_tree(val); 
         b->rcounter++;
     }
+    return balance(b);
 }
 
 int getnnodes(binary_tree * b) {
