@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-int primes[80000];
+int primes[80000]; /* enough to store primes up 1 million */
 int nprimes;
 
 void find_primes_smaller_than(int n) {
