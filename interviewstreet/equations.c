@@ -1,50 +1,38 @@
 #include <stdio.h>
 
-typedef struct fcount{
-    int num;
-    int occ;
-} num_counter;
+int primes[80000];
+int nprimes;
 
-int nfactors[1000001];
-
-num_counter Facc[34]={0};
-num_counter F[1000001][34];
-
-
-int nextfactor(int n) {
-    if (n%2==0) return 2;
+void find_primes_smaller_than(int n) {
+    
+    primes[0] = 2;
+    nprimes = 1;
     int i;
-    for(i=3;i<=n/i;i+=2)
-        if(n%i==0)  
-            return i;
-
-    return n;
+    for (i = 3; i <= n; i+=2) {
+        int j;
+        int isprime = 1;
+        for(j=0; primes[j]*primes[j] <= i; j++)
+            {
+                if(i%primes[j] == 0)
+                    {
+                        isprime = 0;
+                        break;
+                    }
+            }
+        if (isprime) {
+            primes[nprimes++] = i;
+        }
+    }
 }
 
-
-int factorize(int n, num_counter *factors)
-{
-    int count=0;
-    factors[0].num = nextfactor(n);
-    factors[0].occ = 1;
-    n /= factors[0].num;
-
-    while(n>1) {
-        int f = nextfactor(n);
-        if (f!=factors[count].num)
-            {
-                count++;
-                factors[count].num = f;
-                factors[count].occ = 1;
-            }
-         else 
-         {
-              factors[count].occ++;
-         }
-
-        n /= f;
+int occurs_in_factorial(int factor, int N) {
+    int acc=0;
+    while(N) {
+        N /= factor;
+        acc += N;
     }
-    return count+1;
+
+    return acc;
 }
 
 
@@ -53,22 +41,15 @@ int main(void) {
 
     int i, n;
     scanf("%d", &n);
-    int res=1;
 
-    for (i=1; i<=n;n++) {
-       nfactors[i] = factorize(i, F[i]);
-       int j;
-       for(j=0; j<nfactors[i];j++)
-           Facc[j].occ += F[i][j].occ;       
+    find_primes_smaller_than(n);
+    long long int res = 1;
+    long long int mod = 1000007;
+    for (i = 0; i < nprimes; i++) {
+        res = (res * (2*occurs_in_factorial(primes[i], n)+1)% mod) % mod; 
     }
-
-
-    int acc = 2*Facc[0].occ+1;
-    int j;
-    for(j=1; j<34;j++)
-        acc = (acc % 1000007) * (2*Facc[j].occ+1) % 1000007;
-
-    printf("%d\n", acc);
+    
+    printf("%lld\n", res);
     
     return 0;
 }
