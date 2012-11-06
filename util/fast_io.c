@@ -57,12 +57,12 @@ int read_pos_int(int * n) {
 }
     
 
-void print_post_int(int n) {
+void print_pos_int(int n) {
 
 	if (n == 0)
 		return;
 
-	print_int(n/10);
+	print_pos_int(n/10);
 	putchar('0' + n%10);
 
 }
