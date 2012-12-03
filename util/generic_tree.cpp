@@ -35,6 +35,7 @@ class TreeNode {
     }
 
     void insert(vector<T> & va) {
+        // note that one has to use the typename keyword, otherwise does not compile
         for(typename vector<T>::iterator it = va.begin(); it!=va.end(); it++)
             insert(*it); 
     }
@@ -46,6 +47,7 @@ class TreeNode {
     }
 
     // prints the contents of the tree in-order (sorted)
+    // note that one has to use the friend keyword, otherwise does not compile
     friend ostream& operator<< (ostream & os, const TreeNode & t) {
         if (t.left)
             os << *(t.left) << " ";
