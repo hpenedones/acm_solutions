@@ -1,13 +1,16 @@
 *.out
+*.stackdump
 # Vi temporary files
 *.swp
 *.swn
 *.swo
+*.bak
 # Compiled Object files
 *.slo
 *.lo
 *.o
 a.out
+*.exe
 
 # Compiled Dynamic libraries
 *.so
