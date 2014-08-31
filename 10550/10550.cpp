@@ -29,10 +29,10 @@ int main(void)
 		int degrees = 0;
 
 		degrees += 360*2;
-		degrees += ticks_diff(init, a, true)*9;
+		degrees += ticks_diff(init, a, false)*9;
 		degrees += 360;
-		degrees += ticks_diff(a, b, false)*9;
-		degrees += ticks_diff(b, c, true)*9;
+		degrees += ticks_diff(a, b, true)*9;
+		degrees += ticks_diff(b, c, false)*9;
 
 		cout << degrees << endl;		
 	}
