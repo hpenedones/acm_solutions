@@ -29,7 +29,7 @@ int main (int argc, char **argv)
                   printf ("Error opening %s for writing", outfile);
                   return -1;
                 }
-                fprintf (o, "/* @JUDGE_ID: 10382MA %s C */\n\n__asm__ (", argv[1]);
+                fprintf (o, "/* @JUDGE_ID: ______ %s C */\n\n__asm__ (", argv[1]);
                 while (NULL != fgets (read_line, 999, i)) {
                                 p = read_line;
                                 pw = write_line;
